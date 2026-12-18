@@ -39,7 +39,6 @@ def create_product():
         "product_id": new_product.product_id
     }), 201
 
-
 @product.route("/", methods=["GET"])
 def get_products():
     products = Product.query.all()
