@@ -6,6 +6,7 @@ from routes.auth import auth
 from routes.category import category
 from routes.product import product
 from routes.supplier import supplier
+from routes.sales import sale
 
 import models
 
@@ -32,6 +33,7 @@ app.register_blueprint(auth, url_prefix="/api/auth")
 app.register_blueprint(category, url_prefix="/api/categories")
 app.register_blueprint(product, url_prefix="/api/products")
 app.register_blueprint(supplier, url_prefix="/api/suppliers")
+app.register_blueprint(sale, url_prefix="/api/sales")
 
 
 

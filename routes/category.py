@@ -48,3 +48,45 @@ def get_category():
         for c in categories
     ]), 200
 
+@category.route("/<int:category_id>", methods=["PUT"])
+def update_category(category_id):
+    data = request.get_json()
+
+    existing_category = Category.query.get(category_id)
+
+    if not existing_category:
+        return jsonify({"message": "Category not found"}), 404
+
+    existing_category.category_name = data.get(
+        "category_name", existing_category.category_name
+    )
+    existing_category.description = data.get(
+        "description", existing_category.description
+    )
+
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({"message": "Update failed"}), 500
+
+    return jsonify({"message": "Category updated successfully"}), 200
+
+
+@category.route("/<int:category_id>", methods=["DELETE"])
+def delete_category(category_id):
+    existing_category = Category.query.get(category_id)
+
+    if not existing_category:
+        return jsonify({"message": "Category not found"}), 404
+
+    try:
+        db.session.delete(existing_category)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        return jsonify({
+            "message": "Delete failed. Category may be used by existing products."
+        }), 500
+
+    return jsonify({"message": "Category deleted successfully"}), 200
