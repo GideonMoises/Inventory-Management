@@ -20,6 +20,7 @@ class Category(db.Model):
     category_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     category_name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.Text)
+    
 
 
 # SUPPLIERS

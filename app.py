@@ -3,6 +3,9 @@ from flask_cors import CORS
 from database import db, DATABASE_URI
 
 from routes.auth import auth
+from routes.category import category
+from routes.product import product
+
 import models
 
 
@@ -13,10 +16,21 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 
-CORS(app)
+from flask_cors import CORS
+
+CORS(app, resources={
+    r"/api/*": {
+        "origins": "http://127.0.0.1:5500",
+        "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        "allow_headers": ["Content-Type"]
+    }
+})
 
 # Register routes
 app.register_blueprint(auth, url_prefix="/api/auth")
+app.register_blueprint(category, url_prefix="/api/categories")
+app.register_blueprint(product, url_prefix="/api/products")
+
 
 
 @app.route("/")

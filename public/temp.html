@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory Management</title>
+</head>
+<body>
+
+    <h1>Inventory Management</h1>
+
+    <!-- CREATE CATEGORY -->
+    <h2>Create Category</h2>
+
+    <form id="categoryForm">
+        <input type="text" id="category_name" placeholder="Category Name" required>
+        <input type="text" id="description" placeholder="Description">
+
+        <button type="submit">Add Category</button>
+    </form>
+
+    <hr>
+
+    <!-- CREATE PRODUCT -->
+    <h2>Create Product</h2>
+
+    <form id="productForm">
+        <input type="number" id="category_id" placeholder="Category ID" required>
+        <input type="number" id="supplier_id" placeholder="Supplier ID" required>
+        <input type="text" id="product_name" placeholder="Product Name" required>
+        <input type="number" id="unit_price" placeholder="Unit Price" step="0.01" required>
+        <input type="number" id="quantity" placeholder="Quantity" value="0">
+        <input type="number" id="reorder_level" placeholder="Reorder Level" value="10">
+
+        <button type="submit">Add Product</button>
+    </form>
+
+    <hr>
+
+    <!-- PRODUCT TABLE -->
+    <h2>Products</h2>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category ID</th>
+                <th>Supplier ID</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Reorder Level</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="productTable"></tbody>
+    </table>
+
+    <script>
+        const PRODUCT_API = "http://127.0.0.1:5000/api/products/";
+        const CATEGORY_API = "http://127.0.0.1:5000/api/categories/";
+
+        // CREATE CATEGORY
+        document.getElementById("categoryForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                category_name: document.getElementById("category_name").value,
+                description: document.getElementById("description").value
+            };
+
+            const response = await fetch(CATEGORY_API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            alert(result.message);
+
+            if (response.ok) {
+                document.getElementById("categoryForm").reset();
+            }
+        });
+
+        // GET ALL PRODUCTS
+        async function getProducts() {
+            const response = await fetch(PRODUCT_API);
+            const products = await response.json();
+
+            const table = document.getElementById("productTable");
+            table.innerHTML = "";
+
+            products.forEach(p => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${p.product_id}</td>
+                        <td>${p.category_id}</td>
+                        <td>${p.supplier_id}</td>
+                        <td>${p.product_name}</td>
+                        <td>${p.unit_price}</td>
+                        <td>${p.quantity}</td>
+                        <td>${p.reorder_level}</td>
+                        <td>
+                            <button onclick="editProduct(${p.product_id}, ${p.quantity}, ${p.unit_price})">Edit</button>
+                            <button onclick="deleteProduct(${p.product_id})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // CREATE PRODUCT
+        document.getElementById("productForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                category_id: Number(document.getElementById("category_id").value),
+                supplier_id: Number(document.getElementById("supplier_id").value),
+                product_name: document.getElementById("product_name").value,
+                unit_price: Number(document.getElementById("unit_price").value),
+                quantity: Number(document.getElementById("quantity").value),
+                reorder_level: Number(document.getElementById("reorder_level").value)
+            };
+
+            const response = await fetch(PRODUCT_API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            alert(result.message);
+
+            if (response.ok) {
+                document.getElementById("productForm").reset();
+                getProducts();
+            }
+        });
+
+        // UPDATE PRODUCT
+        async function editProduct(id, quantity, price) {
+            const newQuantity = prompt("Enter new quantity:", quantity);
+            if (newQuantity === null) return;
+
+            const newPrice = prompt("Enter new price:", price);
+            if (newPrice === null) return;
+
+            const response = await fetch(PRODUCT_API + id, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    quantity: Number(newQuantity),
+                    unit_price: Number(newPrice)
+                })
+            });
+
+            const result = await response.json();
+            alert(result.message);
+
+            if (response.ok) getProducts();
+        }
+
+        // DELETE PRODUCT
+        async function deleteProduct(id) {
+            if (!confirm("Delete this product?")) return;
+
+            const response = await fetch(PRODUCT_API + id, {
+                method: "DELETE"
+            });
+
+            const result = await response.json();
+            alert(result.message);
+
+            if (response.ok) getProducts();
+        }
+
+        getProducts();
+    </script>
+
+</body>
+</html>
