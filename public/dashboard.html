@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Inventory Management</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>INVENTORY</h2>
+            <p>MANAGEMENT SYSTEM</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="products.html" class="nav-link">
+                <span>▣</span> Products
+            </a>
+
+            <a href="categories.html" class="nav-link">
+                <span>▤</span> Categories
+            </a>
+
+            <a href="suppliers.html" class="nav-link">
+                <span>♙</span> Suppliers
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span>▧</span> Sales
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">
+                <span>↪</span> Logout
+            </button>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Overview of your inventory management system.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span id="username">User</span>
+            </div>
+        </header>
+
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+                <h2>Welcome back, <span id="welcomeName">User</span>!</h2>
+                <p>Here's what's happening with your inventory today.</p>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">▣</div>
+                    <div>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <div>
+                        <p>Total Categories</p>
+                        <h2 id="totalCategories">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <div>
+                        <p>Total Suppliers</p>
+                        <h2 id="totalSuppliers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▧</div>
+                    <div>
+                        <p>Total Sales</p>
+                        <h2 id="totalSales">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="content-grid">
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h3>Recent Products</h3>
+                        <a href="products.html">View all</a>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentProducts">
+                                <tr>
+                                    <td colspan="4">Loading products...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <section class="panel low-stock-panel">
+                    <div class="panel-header">
+                        <h3>Low Stock Products</h3>
+                    </div>
+
+                    <div id="lowStockProducts">
+                        <p>Loading inventory...</p>
+                    </div>
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

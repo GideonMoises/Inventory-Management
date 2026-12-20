@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | USANT Inventory</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-card">
+
+            <div class="brand">
+                <div class="brand-mark">INVENTORY</div>
+                <p class="brand-subtitle">INVENTORY MANAGEMENT SYSTEM</p>
+            </div>
+
+            <div class="auth-heading">
+                <h1>Create an account</h1>
+                <p>Enter your details to get started.</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername"
+                        placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email address</label>
+                    <input type="email" id="registerEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword"
+                        placeholder="Create a password" minlength="8" required>
+                </div>
+
+                <p class="form-message" id="registerMessage"></p>
+
+                <button type="submit" class="auth-button">
+                    Create account
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+
+        </section>
+
+        <footer>
+            Inventory Management System
+        </footer>
+    </main>
+</body>
+</html>
