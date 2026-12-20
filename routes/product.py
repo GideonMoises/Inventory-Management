@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
 from database import db
 
-from models import Product
+from models import Product, Category, Supplier
 
 product = Blueprint("product", __name__)
 
@@ -94,3 +94,81 @@ def delete_product(product_id):
         return jsonify({"message": "Delete failed"}), 500
 
     return jsonify({"message": "Product deleted successfully"}), 200
+
+@product.route("/price", methods=["GET"])
+def get_products_by_price():
+    products = Product.query.filter(
+        Product.unit_price > 1000
+    ).all()
+
+    return jsonify([
+        {
+            "product_id": p.product_id,
+            "product_name": p.product_name,
+            "unit_price": float(p.unit_price),
+            "quantity": p.quantity
+        }
+        for p in products
+    ]), 200
+
+
+@product.route("/sorted", methods=["GET"])
+def get_sorted_products():
+    products = Product.query.order_by(
+        Product.unit_price.desc()
+    ).all()
+
+    return jsonify([
+        {
+            "product_id": p.product_id,
+            "product_name": p.product_name,
+            "unit_price": float(p.unit_price),
+            "quantity": p.quantity
+        }
+        for p in products
+    ]), 200
+
+
+@product.route("/details", methods=["GET"])
+def get_product_details():
+    results = db.session.query(
+        Product.product_id,
+        Product.product_name,
+        Product.unit_price,
+        Product.quantity,
+        Category.category_name,
+        Supplier.supplier_name
+    ).join(
+        Category, Product.category_id == Category.category_id
+    ).join(
+        Supplier, Product.supplier_id == Supplier.supplier_id
+    ).all()
+
+    return jsonify([
+        {
+            "product_id": r.product_id,
+            "product_name": r.product_name,
+            "unit_price": float(r.unit_price),
+            "quantity": r.quantity,
+            "category_name": r.category_name,
+            "supplier_name": r.supplier_name
+        }
+        for r in results
+    ]), 200
+
+
+@product.route("/low-stock", methods=["GET"])
+def get_low_stock_products():
+    products = Product.query.filter(
+        Product.quantity <= Product.reorder_level
+    ).all()
+
+    return jsonify([
+        {
+            "product_id": p.product_id,
+            "product_name": p.product_name,
+            "quantity": p.quantity,
+            "reorder_level": p.reorder_level
+        }
+        for p in products
+    ]), 200
